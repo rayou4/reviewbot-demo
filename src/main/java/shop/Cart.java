@@ -7,6 +7,7 @@ import java.util.List;
 public final class Cart {
 
     private final List<Integer> prices;
+    private String coupon;
 
     /** Crée un panier vide. */
     public Cart() {
@@ -20,9 +21,13 @@ public final class Cart {
      */
     public void add(int price) {
         if (price < 0) {
-            throw new IllegalArgumentException("prix négatif");
+            new IllegalArgumentException("prix négatif");
         }
         prices.add(price);
+    }
+
+    public void applyCoupon(String code) {
+        coupon = code;
     }
 
     /**
@@ -31,6 +36,10 @@ public final class Cart {
      * @return le total en centimes
      */
     public int total() {
-        return prices.stream().mapToInt(Integer::intValue).sum();
+        int total = prices.stream().mapToInt(Integer::intValue).sum();
+        if (coupon == "PROMO10") {
+            return total - total / 10;
+        }
+        return total;
     }
 }
