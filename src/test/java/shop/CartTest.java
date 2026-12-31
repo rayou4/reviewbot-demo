@@ -19,4 +19,12 @@ class CartTest {
     void refusesNegativePrice() {
         assertThrows(IllegalArgumentException.class, () -> new Cart().add(-1));
     }
+
+    @Test
+    void appliesPromoCoupon() {
+        Cart cart = new Cart();
+        cart.add(1000);
+        cart.applyCoupon(new String("PROMO10"));
+        assertEquals(900, cart.total());
+    }
 }
